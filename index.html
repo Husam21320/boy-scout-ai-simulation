@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boy Scout Adventure - An AI simulation where an intelligent agent navigates a forest with dynamic weather, wildlife, and state-based decision making.">
+    <title>Boy Scout Adventure – AI Simulation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Title Screen -->
+        <div id="title-screen">
+            <div class="title-content">
+                <div class="title-icon">🏕️</div>
+                <h1>Boy Scout Adventure</h1>
+                <p class="subtitle">AI Survival Simulation</p>
+                <p class="description">Watch as an AI-controlled boy scout navigates a dangerous forest, making autonomous decisions to survive. Every run is different.</p>
+                <div class="traits-grid">
+                    <div class="trait">🔦 Cone of Vision</div>
+                    <div class="trait">💬 NLP Communication</div>
+                    <div class="trait">😨 Emotional AI</div>
+                    <div class="trait">🧠 Learning & Memory</div>
+                    <div class="trait">🗺️ A* Pathfinding</div>
+                    <div class="trait">⚖️ Decision Making</div>
+                </div>
+                <button id="start-btn" class="btn-primary">Start Simulation</button>
+                <button id="info-btn" class="btn-secondary">About AI Traits</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="hidden">
+            <!-- Main Canvas -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- HUD Overlay -->
+            <div id="hud">
+                <!-- Top Bar -->
+                <div id="hud-top">
+                    <div class="hud-time">
+                        <span id="time-icon">☀️</span>
+                        <span id="time-display">Day 1 - 08:00</span>
+                        <span id="weather-icon">🌤️</span>
+                        <span id="weather-display">Clear</span>
+                        <span id="temp-display">20°C</span>
+                    </div>
+                    <div class="hud-controls">
+                        <button id="speed-btn" class="hud-btn" title="Change Speed">▶ 1x</button>
+                        <button id="pause-btn" class="hud-btn" title="Pause/Resume">⏸</button>
+                        <button id="restart-btn" class="hud-btn" title="Restart">🔄</button>
+                    </div>
+                </div>
+
+                <!-- Left Panel - Stats -->
+                <div id="hud-left">
+                    <div class="stat-group">
+                        <div class="stat-label">Scout Status</div>
+                        <div class="stat-row">
+                            <span class="stat-icon">❤️</span>
+                            <span class="stat-name">Health</span>
+                            <div class="stat-bar"><div id="bar-health" class="stat-fill health"></div></div>
+                            <span id="val-health" class="stat-val">100</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-icon">🍖</span>
+                            <span class="stat-name">Food</span>
+                            <div class="stat-bar"><div id="bar-food" class="stat-fill food"></div></div>
+                            <span id="val-food" class="stat-val">80</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-icon">💧</span>
+                            <span class="stat-name">Water</span>
+                            <div class="stat-bar"><div id="bar-water" class="stat-fill water"></div></div>
+                            <span id="val-water" class="stat-val">70</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-icon">⚡</span>
+                            <span class="stat-name">Energy</span>
+                            <div class="stat-bar"><div id="bar-energy" class="stat-fill energy"></div></div>
+                            <span id="val-energy" class="stat-val">90</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-icon">😊</span>
+                            <span class="stat-name">Morale</span>
+                            <div class="stat-bar"><div id="bar-morale" class="stat-fill morale"></div></div>
+                            <span id="val-morale" class="stat-val">75</span>
+                        </div>
+                    </div>
+                    <div class="stat-group">
+                        <div class="stat-label">State</div>
+                        <div id="scout-state" class="state-display">Exploring</div>
+                        <div class="stat-label" style="margin-top:8px;">Emotion</div>
+                        <div id="scout-emotion" class="emotion-display">😐 Calm</div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Event Log -->
+                <div id="hud-right">
+                    <div class="log-header">📋 Event Log</div>
+                    <div id="event-log"></div>
+                </div>
+
+                <!-- Bottom - Minimap -->
+                <div id="hud-bottom">
+                    <canvas id="minimap-canvas" width="180" height="135"></canvas>
+                    <div id="legend">
+                        <span class="legend-item"><span class="legend-color" style="background:#4a7c59;"></span>Forest</span>
+                        <span class="legend-item"><span class="legend-color" style="background:#5b9bd5;"></span>Water</span>
+                        <span class="legend-item"><span class="legend-color" style="background:#d4a76a;"></span>Path</span>
+                        <span class="legend-item"><span class="legend-color" style="background:#e8d44d;"></span>Scout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="end-screen" class="hidden">
+            <div class="end-content">
+                <div id="end-icon" class="end-icon">🏆</div>
+                <h2 id="end-title">Simulation Complete</h2>
+                <p id="end-message" class="end-message"></p>
+                <div id="end-stats" class="end-stats"></div>
+                <button id="replay-btn" class="btn-primary">Run Again</button>
+                <button id="back-btn" class="btn-secondary">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts in dependency order -->
+    <script src="js/utils.js"></script>
+    <script src="js/pathfinding.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/perception.js"></script>
+    <script src="js/memory.js"></script>
+    <script src="js/communication.js"></script>
+    <script src="js/agent.js"></script>
+    <script src="js/scout.js"></script>
+    <script src="js/animals.js"></script>
+    <script src="js/hermit.js"></script>
+    <script src="js/helicopter.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
